@@ -1,6 +1,6 @@
 import {Button, Flex, Grid} from '@sanity/ui'
 import {useVirtualizer} from '@tanstack/react-virtual'
-import {type ReactElement, useMemo, useRef} from 'react'
+import {type ReactElement, Suspense, useMemo, useRef} from 'react'
 
 import {ConfigurationIconObjectArray, IconObject} from '../types'
 import {listToMatrix} from './utils'
@@ -69,7 +69,7 @@ export const Results = ({
               {rowIcons.map((icon) => (
                 <Button
                   key={icon.name}
-                  icon={icon.component()}
+                  icon={<Suspense>{icon.component()}</Suspense>}
                   onClick={() => onClick({...icon, provider})}
                   mode="ghost"
                   tone="default"
