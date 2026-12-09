@@ -1,4 +1,3 @@
-import {castFromTyped} from '@sanity-typed/types'
 import {defineField, definePlugin, defineType, type ObjectInputProps} from 'sanity'
 
 import {IconPicker} from './icon-picker/icon-picker'
@@ -41,6 +40,6 @@ export const iconPickerTyped = definePlugin<IconPickerOptions>(({configurations}
   }
 })
 
-export const iconPicker = castFromTyped(iconPickerTyped)
+export const iconPicker = iconPickerTyped
 
 export {preview} from './preview'

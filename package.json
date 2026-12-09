@@ -18,16 +18,14 @@
   "author": "Casper Leerink <casperleerink@gmail.com>",
   "sideEffects": false,
   "packageManager": "pnpm@9.12.2",
-  "type": "commonjs",
+  "type": "module",
   "exports": {
     ".": {
       "source": "./src/index.ts",
-      "import": "./dist/index.mjs",
       "default": "./dist/index.js"
     },
     "./package.json": "./package.json"
   },
-  "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "files": [
     "dist",
@@ -47,7 +45,6 @@
     "test": "echo \"no test specified\""
   },
   "dependencies": {
-    "@sanity-typed/types": "^8.0.1",
     "@sanity/icons": "^3.7.0",
     "@sanity/incompatible-plugin": "^1.0.5",
     "@sanity/ui": "^2.15.18",
@@ -56,12 +53,12 @@
   "devDependencies": {
     "@commitlint/cli": "^19.8.1",
     "@commitlint/config-conventional": "^19.8.1",
-    "@sanity/pkg-utils": "^7.2.3",
-    "@sanity/plugin-kit": "^4.0.19",
+    "@sanity/pkg-utils": "^14.3.5",
+    "@sanity/plugin-kit": "^12.0.0",
     "@sanity/semantic-release-preset": "^5.0.0",
-    "@types/react": "^18.3.23",
-    "@typescript-eslint/eslint-plugin": "^8.34.0",
-    "@typescript-eslint/parser": "^8.34.0",
+    "@types/react": "^19.3.3",
+    "@typescript-eslint/eslint-plugin": "^8.75.0",
+    "@typescript-eslint/parser": "^8.75.0",
     "eslint": "^8.57.1",
     "eslint-config-prettier": "^9.1.0",
     "eslint-config-sanity": "^7.1.4",
@@ -72,18 +69,31 @@
     "lint-staged": "^15.5.2",
     "prettier": "^3.5.3",
     "prettier-plugin-packagejson": "^2.5.15",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "sanity": "^3.91.0",
-    "styled-components": "^6.1.18",
-    "typescript": "^5.8.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^7.0.0",
+    "styled-components": "^6.7.0",
+    "typescript": "^6.0.3",
     "yalc": "1.0.0-pre.53"
   },
   "peerDependencies": {
-    "react": "^18",
-    "sanity": "^3"
+    "react": "^19.2.2",
+    "sanity": "^6.27.0 || ^7.0.0"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22.12"
+  },
+  "sanityPlugin": {
+    "verifyPackage": {
+      "bannedFiles": false,
+      "oxfmt": false,
+      "oxlint": false
+    }
+  },
+  "publishConfig": {
+    "exports": {
+      ".": "./dist/index.js",
+      "./package.json": "./package.json"
+    }
   }
 }

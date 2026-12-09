@@ -1,6 +1,6 @@
 import {AddIcon, TrashIcon} from '@sanity/icons'
 import {Button, Card, Dialog, Flex, Spinner, Tab, TabList, TabPanel} from '@sanity/ui'
-import {type ReactElement, useMemo, useState, useTransition} from 'react'
+import {type ReactElement, Suspense, useMemo, useState, useTransition} from 'react'
 import {type ObjectInputProps, set, setIfMissing, unset} from 'sanity'
 
 import type {IconObject, ProviderConfiguration} from '../types'
@@ -73,7 +73,7 @@ export const IconPicker = ({
       <Flex gap={2}>
         <Button
           disabled={readOnly}
-          icon={selectedIcon ? SelectedIconComponent : AddIcon}
+          icon={selectedIcon ? <Suspense>{SelectedIconComponent}</Suspense> : AddIcon}
           mode="ghost"
           tone="default"
           text={selectedIcon ? undefined : 'Add icon'}
