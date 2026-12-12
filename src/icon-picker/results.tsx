@@ -1,6 +1,6 @@
 import {Button, Flex, Grid} from '@sanity/ui'
 import {useVirtualizer} from '@tanstack/react-virtual'
-import {type ReactElement, useMemo, useRef} from 'react'
+import {type ReactElement, Suspense, useMemo, useRef} from 'react'
 
 import {ConfigurationIconObjectArray, IconObject} from '../types'
 import {listToMatrix} from './utils'
@@ -27,6 +27,7 @@ export const Results = ({
   const grid = useMemo(() => {
     return listToMatrix(filteredIcon, COLUMNS)
   }, [filteredIcon])
+  // oxlint-disable-next-line react/incompatible-library
   const rowVirtualizer = useVirtualizer({
     gap: 8,
     count: grid.length,
@@ -55,21 +56,21 @@ export const Results = ({
               key={virtualRow.key}
               data-index={virtualRow.index}
               ref={rowVirtualizer.measureElement}
-              columns={COLUMNS}
+              gridTemplateColumns={COLUMNS}
               gap={2}
               style={{
                 position: 'absolute',
                 top: 0,
                 left: 0,
                 width: '100%',
-                height: `${25}px`,
+                height: 25,
                 transform: `translateY(${virtualRow.start}px)`,
               }}
             >
               {rowIcons.map((icon) => (
                 <Button
                   key={icon.name}
-                  icon={icon.component()}
+                  icon={<Suspense>{icon.component()}</Suspense>}
                   onClick={() => onClick({...icon, provider})}
                   mode="ghost"
                   tone="default"

@@ -2,7 +2,7 @@
 
 # sanity-plugin-icons
 
-> This is a **Sanity Studio v3** plugin.
+> This is a **Sanity Studio v6 and v7** plugin.
 
 ## Installation
 
@@ -20,7 +20,7 @@ Add it as a plugin in `sanity.config.ts` (or .js) and add the icon packages you 
 
 ```ts
 import {defineConfig} from 'sanity';
-import {iconPicker} from 'sanity-plugin-icons'; // Or iconPickerTyped if you want to use the sanity typed package.
+import {iconPicker} from 'sanity-plugin-icons';
 import { icons as lucideIcons } from "lucide-react";
 import { icons as sanityIcons } from "@sanity/icons";
 
@@ -63,8 +63,9 @@ export default defineConfig({
 ## Usage in your frontend
 
 ```tsx
-import {icons as lucideIcons} from 'lucide-react'
 import {icons as sanityIcons} from '@sanity/icons'
+import {icons as lucideIcons} from 'lucide-react'
+import {Suspense} from 'react'
 
 // Example data you get from sanity
 const data = {
@@ -82,7 +83,9 @@ export default function App() {
   const Icon = icons[data.provider][data.name]
   return (
     <div className="App">
-      <Icon />
+      <Suspense>
+        <Icon />
+      </Suspense>
     </div>
   )
 }
@@ -94,10 +97,10 @@ export default function App() {
 
 ## Develop & test
 
-This plugin uses [@sanity/plugin-kit](https://github.com/sanity-io/plugin-kit)
+This plugin uses [@sanity/plugin-kit](https://github.com/sanity-io/plugins/tree/main/packages/@sanity/plugin-kit)
 with default configuration for build & watch scripts.
 
-See [Testing a plugin in Sanity Studio](https://github.com/sanity-io/plugin-kit#testing-a-plugin-in-sanity-studio)
+See [Testing a plugin in Sanity Studio](https://github.com/sanity-io/plugins/tree/main/packages/@sanity/plugin-kit#testing-a-plugin-in-sanity-studio)
 on how to run this plugin with hotreload in the studio.
 
 ### Release new version

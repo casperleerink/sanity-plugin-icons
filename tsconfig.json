@@ -1,4 +1,15 @@
 {
-  "extends": "./tsconfig.settings",
-  "include": ["./src", "./package.config.ts"]
+  "include": ["./src", "./*.ts"],
+  "compilerOptions": {
+    "rootDir": ".",
+    "outDir": "./dist",
+    "target": "esnext",
+    "jsx": "react-jsx",
+    "module": "preserve",
+    "moduleDetection": "force",
+    "strict": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "noEmit": true
+  }
 }
