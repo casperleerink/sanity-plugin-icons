@@ -2,7 +2,7 @@
 
 # sanity-plugin-icons
 
-> This is a **Sanity Studio v6 and v7** plugin.
+> This is a **Sanity Studio v6 and v7** plugin. For Studio v3, install `sanity-plugin-icons@0.2.1`.
 
 ## Installation
 
@@ -12,7 +12,7 @@ npm install sanity-plugin-icons
 
 ## Usage
 
-Add it as a plugin in `sanity.config.ts` (or .js) and add the icon packages you use to the configuration array. (minimum of one provider is required)
+Add it as a plugin in `sanity.config.tsx` (or .jsx) and add the icon packages you use to the configuration array. (minimum of one provider is required)
 
 ### Example with Sanity Icons and Lucide Icons:
 
