@@ -5,6 +5,17 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.1.0](https://github.com/casperleerink/sanity-plugin-icons/compare/v1.0.0...v1.1.0) (2026-12-12)
+
+### Features
+
+- add tags search to search results filter ([f6e6e32](https://github.com/casperleerink/sanity-plugin-icons/commit/f6e6e32fef4c7401458401a302c7b3a6e83f1fa8))
+- name, highlight and report missing icons in the picker, and export the configuration types ([c60874c](https://github.com/casperleerink/sanity-plugin-icons/commit/c60874c63c05df2051d8eebd150695a3a4c7ca18))
+
+### Bug Fixes
+
+- disable removing the icon when the field is read-only ([e03f3d3](https://github.com/casperleerink/sanity-plugin-icons/commit/e03f3d3b8d2b44e0ac65ab5d083b4476b2a9b96b))
+
 ## [1.0.0](https://github.com/casperleerink/sanity-plugin-icons/compare/v0.2.1...v1.0.0) (2026-12-12)
 
 ### ⚠ BREAKING CHANGES
