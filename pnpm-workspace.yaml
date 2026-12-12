@@ -1,2 +1,6 @@
 allowBuilds:
   esbuild: false
+packageExtensions:
+  '@semantic-release/release-notes-generator':
+    dependencies:
+      conventional-changelog-conventionalcommits: ^8.0.0
