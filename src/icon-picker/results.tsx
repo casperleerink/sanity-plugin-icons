@@ -27,6 +27,7 @@ export const Results = ({
   const grid = useMemo(() => {
     return listToMatrix(filteredIcon, COLUMNS)
   }, [filteredIcon])
+  // oxlint-disable-next-line react/incompatible-library
   const rowVirtualizer = useVirtualizer({
     gap: 8,
     count: grid.length,
@@ -55,14 +56,14 @@ export const Results = ({
               key={virtualRow.key}
               data-index={virtualRow.index}
               ref={rowVirtualizer.measureElement}
-              columns={COLUMNS}
+              gridTemplateColumns={COLUMNS}
               gap={2}
               style={{
                 position: 'absolute',
                 top: 0,
                 left: 0,
                 width: '100%',
-                height: `${25}px`,
+                height: 25,
                 transform: `translateY(${virtualRow.start}px)`,
               }}
             >

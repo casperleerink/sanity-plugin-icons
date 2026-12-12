@@ -1,3 +1,4 @@
+import '@sanity/ui/styles.css'
 import {defineField, definePlugin, defineType, type ObjectInputProps} from 'sanity'
 
 import {IconPicker} from './icon-picker/icon-picker'

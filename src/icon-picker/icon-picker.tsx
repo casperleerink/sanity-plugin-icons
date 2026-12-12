@@ -1,4 +1,5 @@
-import {AddIcon, TrashIcon} from '@sanity/icons'
+import {AddIcon} from '@sanity/icons/Add'
+import {TrashIcon} from '@sanity/icons/Trash'
 import {Button, Card, Dialog, Flex, Spinner, Tab, TabList, TabPanel} from '@sanity/ui'
 import {type ReactElement, Suspense, useMemo, useState, useTransition} from 'react'
 import {type ObjectInputProps, set, setIfMissing, unset} from 'sanity'
@@ -32,10 +33,7 @@ export const IconPicker = ({
       ?.icons()
       .find((i) => i.name === value.name)
     if (!icon) return null
-    return {
-      ...icon,
-      provider: value.provider,
-    } as IconObject
+    return {...icon, provider: value.provider}
   }, [value, configurations])
   const SelectedIconComponent = selectedIcon?.component()
 
@@ -99,7 +97,7 @@ export const IconPicker = ({
           <Flex direction={'column'} gap={2} padding={1}>
             <SearchBar value={query} onChange={onQueryChange} />
             {showTabs ? (
-              <TabList space={2}>
+              <TabList gap={2}>
                 {configurations.map((c) => (
                   <Tab
                     aria-controls={`${c.provider}-panel`}
