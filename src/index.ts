@@ -44,3 +44,4 @@ export const iconPickerTyped = definePlugin<IconPickerOptions>(({configurations}
 export const iconPicker = iconPickerTyped
 
 export {preview} from './preview'
+export type {ConfigurationIconObject, ProviderConfiguration} from './types'

@@ -4,7 +4,7 @@ export interface IconObject {
   provider: string
   name: string
   component: () => ReactNode
-  tags: string[]
+  tags?: string[]
 }
 
 export type ConfigurationIconObject = Omit<IconObject, 'provider'>

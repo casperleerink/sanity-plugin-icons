@@ -1,12 +1,13 @@
 import {AddIcon} from '@sanity/icons/Add'
 import {TrashIcon} from '@sanity/icons/Trash'
-import {Button, Card, Dialog, Flex, Spinner, Tab, TabList, TabPanel} from '@sanity/ui'
-import {type ReactElement, Suspense, useMemo, useState, useTransition} from 'react'
+import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
+import {Button, Card, Flex} from '@sanity/ui'
+import {type ReactElement, Suspense, useMemo, useState} from 'react'
 import {type ObjectInputProps, set, setIfMissing, unset} from 'sanity'
 
 import type {IconObject, ProviderConfiguration} from '../types'
-import {Results} from './results'
-import {SearchBar} from './search-bar'
+import {IconDialog} from './icon-dialog'
+
 export const IconPicker = ({
   schemaType,
   value,
@@ -17,17 +18,10 @@ export const IconPicker = ({
   provider?: string | null
   name?: string | null
 } | null> & {configurations: ProviderConfiguration[]}): ReactElement => {
-  const [query, setQuery] = useState('')
-  const [filterQuery, setFilterQuery] = useState('')
-  const [isPending, startTransition] = useTransition()
-  const [currentTab, setCurrentTab] = useState(configurations[0].provider)
   const [dialogOpen, setDialogOpen] = useState(false)
 
-  const showTabs = configurations.length > 1
-
   const selectedIcon = useMemo(() => {
-    if (!value) return null
-    if (!value.name || !value.provider) return null
+    if (!value?.name || !value.provider) return null
     const icon = configurations
       .find((c) => c.provider === value.provider)
       ?.icons()
@@ -35,20 +29,6 @@ export const IconPicker = ({
     if (!icon) return null
     return {...icon, provider: value.provider}
   }, [value, configurations])
-  const SelectedIconComponent = selectedIcon?.component()
-
-  const providerIcons = useMemo(() => {
-    const providerIconsResult = configurations.find((c) => c.provider === currentTab)?.icons()
-    if (!providerIconsResult) return []
-    return providerIconsResult
-  }, [currentTab, configurations])
-
-  const onQueryChange = (inputValue: string) => {
-    setQuery(inputValue)
-    startTransition(() => {
-      setFilterQuery(inputValue)
-    })
-  }
 
   const unsetIcon = () => {
     return onChange(unset())
@@ -66,79 +46,52 @@ export const IconPicker = ({
       set(icon.provider, ['provider']),
     ])
   }
+
+  const openDialog = () => setDialogOpen(true)
+
   return (
     <Card>
       <Flex gap={2}>
-        <Button
-          disabled={readOnly}
-          icon={selectedIcon ? <Suspense>{SelectedIconComponent}</Suspense> : AddIcon}
-          mode="ghost"
-          tone="default"
-          text={selectedIcon ? undefined : 'Add icon'}
-          onClick={() => setDialogOpen(!dialogOpen)}
-        />
         {selectedIcon ? (
+          <Button
+            aria-label={`Change icon: ${selectedIcon.name}`}
+            title={selectedIcon.name}
+            disabled={readOnly}
+            icon={<Suspense>{selectedIcon.component()}</Suspense>}
+            mode="ghost"
+            onClick={openDialog}
+          />
+        ) : (
+          <Button
+            disabled={readOnly}
+            icon={value?.name ? WarningOutlineIcon : AddIcon}
+            mode="ghost"
+            tone={value?.name ? 'caution' : 'default'}
+            text={value?.name ? `Icon not found: ${value.name}` : 'Add icon'}
+            onClick={openDialog}
+          />
+        )}
+        {value?.name ? (
           <Button
             disabled={readOnly}
             icon={TrashIcon}
             mode="ghost"
             tone="critical"
-            text={'Remove Icon'}
+            text="Remove Icon"
             onClick={unsetIcon}
           />
         ) : null}
       </Flex>
       {dialogOpen ? (
-        <Dialog
+        <IconDialog
+          configurations={configurations}
+          selectedIcon={selectedIcon}
           onClose={() => setDialogOpen(false)}
-          id="icon-dialog"
-          header="Icon Picker"
-          zOffset={1000}
-        >
-          <Flex direction={'column'} gap={2} padding={1}>
-            <SearchBar value={query} onChange={onQueryChange} />
-            {showTabs ? (
-              <TabList gap={2}>
-                {configurations.map((c) => (
-                  <Tab
-                    aria-controls={`${c.provider}-panel`}
-                    key={c.provider}
-                    id={c.provider}
-                    label={c.title}
-                    onClick={() => setCurrentTab(c.provider)}
-                    selected={currentTab === c.provider}
-                  />
-                ))}
-              </TabList>
-            ) : null}
-            {isPending ? (
-              <Flex justify={'center'} align={'center'} style={{width: '100%', height: 400}}>
-                <Spinner />
-              </Flex>
-            ) : (
-              configurations.map((c) => {
-                return (
-                  <TabPanel
-                    key={c.provider}
-                    aria-labelledby={c.provider}
-                    id={`${c.provider}-panel`}
-                    hidden={currentTab !== c.provider}
-                  >
-                    <Results
-                      icons={providerIcons}
-                      query={filterQuery}
-                      provider={c.provider}
-                      onClick={(icon) => {
-                        setIcon(icon)
-                        setDialogOpen(false)
-                      }}
-                    />
-                  </TabPanel>
-                )
-              })
-            )}
-          </Flex>
-        </Dialog>
+          onSelect={(icon) => {
+            setIcon(icon)
+            setDialogOpen(false)
+          }}
+        />
       ) : null}
     </Card>
   )

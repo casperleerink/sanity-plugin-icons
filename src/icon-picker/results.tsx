@@ -1,38 +1,37 @@
-import {Button, Flex, Grid} from '@sanity/ui'
+import {Button, Flex, Grid, Text} from '@sanity/ui'
 import {useVirtualizer} from '@tanstack/react-virtual'
 import {type ReactElement, Suspense, useMemo, useRef} from 'react'
 
-import {ConfigurationIconObjectArray, IconObject} from '../types'
+import type {IconObject, ProviderConfiguration} from '../types'
 import {listToMatrix} from './utils'
 
 const COLUMNS = 4
 
 export const Results = ({
-  provider,
-  icons,
-  onClick,
+  configuration,
   query,
+  selectedIcon,
+  onSelect,
 }: {
-  provider: string
-  icons: ConfigurationIconObjectArray
-  onClick: (icon: IconObject) => void
+  configuration: ProviderConfiguration
   query: string
+  selectedIcon: IconObject | null
+  onSelect: (icon: IconObject) => void
 }): ReactElement => {
-  const filteredIcon = useMemo(() => {
-    if (!query || query.length === 0) return icons
-    const lowercaseQuery = query.toLowerCase()
-    return icons.filter((icon) => {
-      return (
-        icon.name.toLowerCase().includes(lowercaseQuery) ||
-        icon.tags?.some((tag) => tag.toLowerCase().includes(lowercaseQuery))
-      )
-    })
+  const {provider} = configuration
+  const icons = useMemo(() => configuration.icons(), [configuration])
+  const filteredIcons = useMemo(() => {
+    const lowercaseQuery = query.trim().toLowerCase()
+    if (!lowercaseQuery) return icons
+    return icons.filter((icon) =>
+      [icon.name, ...(icon.tags ?? [])].some((term) => term.toLowerCase().includes(lowercaseQuery)),
+    )
   }, [icons, query])
 
   const parentRef = useRef<HTMLDivElement>(null)
   const grid = useMemo(() => {
-    return listToMatrix(filteredIcon, COLUMNS)
-  }, [filteredIcon])
+    return listToMatrix(filteredIcons, COLUMNS)
+  }, [filteredIcons])
   // oxlint-disable-next-line react/incompatible-library
   const rowVirtualizer = useVirtualizer({
     gap: 8,
@@ -41,6 +40,14 @@ export const Results = ({
     estimateSize: () => 25,
     overscan: 5,
   })
+
+  if (filteredIcons.length === 0) {
+    return (
+      <Flex justify="center" align="center" style={{height: 400}}>
+        <Text muted>No icons found</Text>
+      </Flex>
+    )
+  }
 
   return (
     <div ref={parentRef} style={{position: 'relative', height: 400, overflowY: 'auto'}}>
@@ -77,7 +84,10 @@ export const Results = ({
                 <Button
                   key={icon.name}
                   icon={<Suspense>{icon.component()}</Suspense>}
-                  onClick={() => onClick({...icon, provider})}
+                  aria-label={icon.name}
+                  title={icon.name}
+                  selected={selectedIcon?.name === icon.name && selectedIcon.provider === provider}
+                  onClick={() => onSelect({...icon, provider})}
                   mode="ghost"
                   tone="default"
                   paddingX={2}
