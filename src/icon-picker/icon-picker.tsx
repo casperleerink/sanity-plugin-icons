@@ -55,7 +55,7 @@ export const IconPicker = ({
   }
 
   const setIcon = (icon: IconObject) => {
-    if (selectedIcon && selectedIcon.name === icon.name) {
+    if (selectedIcon?.name === icon.name && selectedIcon.provider === icon.provider) {
       return unsetIcon()
     }
     return onChange([
