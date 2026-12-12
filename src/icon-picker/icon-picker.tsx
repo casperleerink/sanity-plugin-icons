@@ -79,6 +79,7 @@ export const IconPicker = ({
         />
         {selectedIcon ? (
           <Button
+            disabled={readOnly}
             icon={TrashIcon}
             mode="ghost"
             tone="critical"
